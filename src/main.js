@@ -4,6 +4,7 @@
  * central planet, orbiting project nodes, holographic glow effects, and
  * GSAP-powered scroll reveals + UI interactions.
  */
+import './style.css';
 import { Experience } from './three/Experience.js';
 import { Starfield } from './three/world/Starfield.js';
 import { Planet } from './three/world/Planet.js';
