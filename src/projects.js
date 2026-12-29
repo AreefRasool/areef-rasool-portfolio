@@ -25,7 +25,7 @@ export const PROJECTS = [
     desc:
       'Adaptive, self-reflective multi-agent framework for evidence-based incident investigation and root cause analysis. Four role-specific agents, LangGraph orchestration, 60 synthetic cases, React/TypeScript dashboard.',
     type: 'live',
-    url: 'https://faultlens-ai.vercel.app',
+    url: 'https://frontend-eta-cyan-65.vercel.app',
     color: '#22c55e',
     featured: true,
   },
@@ -112,8 +112,8 @@ export const PROJECTS = [
     category: 'Agent-Based Modeling',
     desc:
       'Seven single-agent architectures (reflex, model-based, goal-based, utility-based, learning, hierarchical, contextual) solving the same food-delivery routing problem. Interactive Python demo.',
-    type: 'repo',
-    url: 'https://github.com/AreefRasool/Smart-Food-Delivery',
+    type: 'live',
+    url: 'https://ui-gamma-nine-74.vercel.app',
     color: '#f97316',
     featured: false,
   },
@@ -124,7 +124,7 @@ export const PROJECTS = [
     desc:
       'Secure customer verification workspace with campaign management, token billing, and audit logs. Desktop-gated web application.',
     type: 'live',
-    url: 'https://uone-model4.vercel.app',
+    url: 'https://web-pied-zeta-25.vercel.app',
     color: '#0ea5e9',
     featured: false,
   },
