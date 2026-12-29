@@ -74,7 +74,7 @@ export class ProjectUniverse {
 
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(42, 16 / 9, 0.1, 100);
-    this.camera.position.set(0, 0.25, 9.2);
+    this.camera.position.set(0, 0.25, 9.9);
     this.camera.lookAt(0, 0, 0);
 
     this.glowTexture = makeGlowTexture();
@@ -410,7 +410,7 @@ export class ProjectUniverse {
     this.camera.aspect = width / height;
     // Pull the camera back on narrow screens so the constellation still fits
     const aspect = width / height;
-    this.camera.position.z = aspect < 0.8 ? 12.4 : aspect < 1.25 ? 10.8 : 9.2;
+    this.camera.position.z = aspect < 0.8 ? 13.2 : aspect < 1.25 ? 11.3 : 9.9;
     this.camera.updateProjectionMatrix();
   }
 
