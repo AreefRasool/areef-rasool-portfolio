@@ -2,271 +2,433 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#03040c" />
     <meta
       name="description"
-      content="Areef Rasool — AI/ML Engineer & Developer. 3D portfolio showcasing projects in Machine Learning, Computer Vision, Data Analytics, and Multi-Agent Systems."
+      content="Areef Rasool — AI/ML Engineer & Full-Stack Developer. An interactive 3D portfolio of multi-agent systems, computer vision, analytics and creative web experiences."
     />
-    <meta name="theme-color" content="#0b1120" />
-    <link
-      rel="preconnect"
-      href="https://fonts.googleapis.com"
+    <meta property="og:title" content="Areef Rasool — AI/ML Engineer & Full-Stack Developer" />
+    <meta
+      property="og:description"
+      content="Building intelligent systems that feel alive. Explore 12 projects across AI, data, agents and 3D web."
     />
+    <meta property="og:type" content="website" />
+    <title>Areef Rasool — AI/ML Engineer & Full-Stack Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="preconnect"
-      href="https://fonts.gstatic.com"
-      crossorigin
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <title>Areef Rasool | AI/ML Engineer & Developer</title>
   </head>
   <body>
-    <div id="app">
-      <!-- Accessibility skip link -->
-      <a href="#content" class="skip-link">Skip to content</a>
-
-      <!-- Canvas for Three.js -->
-      <div id="canvas-container" aria-hidden="true"></div>
-
-      <!-- Main content / overlay UI -->
-      <main id="content">
-        <header class="header" role="banner">
-          <div class="header-inner container">
-            <nav class="nav" aria-label="Main navigation">
-              <a href="#" class="logo" aria-label="Areef Rasool — Home">
-                <span class="logo-mark">AR</span>
-                <span class="logo-text">Areef<span class="logo-accent">Rasool</span></span>
-              </a>
-              <button
-                class="nav-toggle"
-                aria-expanded="false"
-                aria-controls="nav-menu"
-                aria-label="Toggle navigation"
-              >
-                <span class="nav-toggle-line"></span>
-                <span class="nav-toggle-line"></span>
-                <span class="nav-toggle-line"></span>
-              </button>
-              <ul class="nav-menu" id="nav-menu" role="menu">
-                <li role="none"><a href="#about" role="menuitem">About</a></li>
-                <li role="none"><a href="#skills" role="menuitem">Skills</a></li>
-                <li role="none"><a href="#projects" role="menuitem">Projects</a></li>
-                <li role="none"><a href="#contact" role="menuitem">Contact</a></li>
-              </ul>
-            </nav>
-            <a href="#contact" class="btn btn-primary">Get in Touch</a>
-          </div>
-        </header>
-
-        <!-- Hero -->
-        <section class="hero" id="hero" aria-labelledby="hero-heading">
-          <div class="container hero-inner">
-            <div class="hero-content">
-              <h1 id="hero-heading" class="hero-title">
-                Building <span class="highlight">intelligent</span> <br />
-                experiences in <span class="highlight">3D</span>.
-              </h1>
-              <p class="hero-subtitle">
-                AI/ML Engineer &amp; Full-Stack Developer crafting
-                data-driven products, multi-agent systems, and interactive web
-                experiences.
-              </p>
-              <div class="hero-actions">
-                <a href="#projects" class="btn btn-primary">View Projects</a>
-                <a href="#contact" class="btn btn-outline">Contact Me</a>
-              </div>
-              <div class="hero-stats">
-                <div class="stat">
-                  <span class="stat-value">6+</span>
-                  <span class="stat-label">Projects</span>
-                </div>
-                <div class="stat">
-                  <span class="stat-value">3</span>
-                  <span class="stat-label">Core Domains</span>
-                </div>
-                <div class="stat">
-                  <span class="stat-value">1</span>
-                  <span class="stat-label">Portfolio</span>
-                </div>
-              </div>
-            </div>
-            <div class="hero-visual" aria-label="3D portfolio centerpiece">
-              <div id="hero-3d" class="hero-3d"></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- About -->
-        <section class="section reveal reveal-delay-1" id="about" aria-labelledby="about-heading">
-          <div class="container">
-            <div class="section-header reveal reveal-delay-2">
-              <h2 id="about-heading" class="section-title">About Me</h2>
-              <div class="section-divider"></div>
-            </div>
-            <div class="about-grid">
-              <div class="about-text">
-                <p>
-                  Hi, I'm <strong>Areef Rasool</strong>, an AI/ML Engineer and
-                  Full-Stack Developer based in Pakistan. I specialize in
-                  building intelligent systems — from multi-agent frameworks and
-                  RAG chatbots to computer vision pipelines and data
-                  analytics products.
-                </p>
-                <p>
-                  This portfolio is a 3D web experience built with
-                  <strong>Three.js</strong>, <strong>GSAP</strong>, and
-                  <strong>Vite</strong>. Each project below is a clickable
-                  link to its live deployment or source repository.
-                </p>
-                <div class="about-tags">
-                  <span class="tag">Machine Learning</span>
-                  <span class="tag">Computer Vision</span>
-                  <span class="tag">Multi-Agent Systems</span>
-                  <span class="tag">Data Analytics</span>
-                  <span class="tag">Full-Stack Web</span>
-                </div>
-              </div>
-              <div class="about-stats">
-                <div class="about-stat">
-                  <span class="about-stat-value">119+</span>
-                  <span class="about-stat-label">GitHub contributions (last year)</span>
-                </div>
-                <div class="about-stat">
-                  <span class="about-stat-value">6+</span>
-                  <span class="about-stat-label">Featured projects</span>
-                </div>
-                <div class="about-stat">
-                  <span class="about-stat-value">3</span>
-                  <span class="about-stat-label">GitHub achievements</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Skills -->
-        <section class="section reveal reveal-delay-2" id="skills" aria-labelledby="skills-heading">
-          <div class="container">
-            <div class="section-header reveal reveal-delay-3">
-              <h2 id="skills-heading" class="section-title">Skills &amp; Tools</h2>
-              <div class="section-divider"></div>
-            </div>
-            <div class="skills-grid">
-              <div class="skill-category">
-                <h3>AI / Machine Learning</h3>
-                <ul class="skill-list">
-                  <li>Python &middot; TensorFlow &middot; PyTorch</li>
-                  <li>LangChain &middot; RAG &middot; ChromaDB</li>
-                  <li>Google Gemini &middot; LLMs</li>
-                  <li>Multi-Agent Systems (LangGraph)</li>
-                </ul>
-              </div>
-              <div class="skill-category">
-                <h3>Computer Vision</h3>
-                <ul class="skill-list">
-                  <li>YOLOv8 &middot; OpenCV</li>
-                  <li>SIFT &middot; HOG &middot; CNN</li>
-                  <li>Image Segmentation &amp; Detection</li>
-                  <li>Land Cover Analysis</li>
-                </ul>
-              </div>
-              <div class="skill-category">
-                <h3>Data &amp; Analytics</h3>
-                <ul class="skill-list">
-                  <li>Pandas &middot; NumPy &middot; Matplotlib</li>
-                  <li>Power BI &middot; SQL</li>
-                  <li>Data Visualization (Plotly)</li>
-                  <li>ETL &amp; Pipelines</li>
-                </ul>
-              </div>
-              <div class="skill-category">
-                <h3>Web &amp; Deployment</h3>
-                <ul class="skill-list">
-                  <li>Three.js &middot; GSAP &middot; Vite</li>
-                  <li>React &middot; TypeScript</li>
-                  <li>Node.js &middot; FastAPI</li>
-                  <li>Vercel &middot; GitHub Pages</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Projects -->
-        <section class="section projects-section reveal reveal-delay-3" id="projects" aria-labelledby="projects-heading">
-          <div class="container">
-            <div class="section-header reveal">
-              <h2 id="projects-heading" class="section-title">Featured Projects</h2>
-              <div class="section-divider"></div>
-              <p class="section-intro">
-                Click any project card to visit the live site or repository.
-              </p>
-            </div>
-
-            <div id="projects-grid" class="projects-grid" role="region" aria-label="Projects"></div>
-
-            <div class="projects-note" id="projects-note">
-              <p>
-                Projects marked <strong>Live</strong> are deployed on Vercel.
-                Projects marked <strong>Repo</strong> link to GitHub source.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <!-- Contact -->
-        <section class="section contact-section reveal reveal-delay-1" id="contact" aria-labelledby="contact-heading">
-          <div class="container contact-inner reveal reveal-delay-2">
-            <div class="contact-content reveal reveal-delay-3">
-              <h2 id="contact-heading" class="contact-title">Let's Work Together</h2>
-              <p class="contact-subtitle">
-                Open to collaborations, freelance work, and full-time
-                opportunities in AI/ML and software engineering.
-              </p>
-              <div class="contact-links">
-                <a
-                  href="mailto:areefrasool@gmail.com"
-                  class="btn btn-primary"
-                  ><span class="link-icon">&#9993;</span> Email Me
-                </a>
-                <a
-                  href="https://github.com/AreefRasool"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-outline"
-                  ><span class="link-icon">&#x1F517;</span> GitHub
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/areefrasool/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-outline"
-                  ><span class="link-icon">&#x1F4E8;</span> LinkedIn
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <footer class="footer" role="contentinfo">
-          <div class="container">
-            <p class="footer-text">
-              &copy; <span id="year"></span> Areef Rasool. Built with
-              Three.js, GSAP &amp; Vite. Deployed on GitHub Pages.
-            </p>
-            <div class="footer-socials">
-              <a href="https://github.com/AreefRasool" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub</a>
-              <a href="https://www.linkedin.com/in/areefrasool/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LinkedIn</a>
-              <a href="mailto:areefrasool@gmail.com" aria-label="Email">Email</a>
-            </div>
-          </div>
-        </footer>
-      </main>
+    <!-- ============ Loader ============ -->
+    <div class="loader" id="loader" role="status" aria-live="polite">
+      <div class="loader-grid" aria-hidden="true"></div>
+      <div class="loader-orb loader-orb--one" aria-hidden="true"></div>
+      <div class="loader-orb loader-orb--two" aria-hidden="true"></div>
+      <div class="loader-inner">
+        <div class="loader-mark-wrap">
+          <div class="loader-ring"></div>
+          <div class="loader-mark">AR</div>
+        </div>
+        <p class="loader-name">Areef Rasool</p>
+        <p class="loader-status" id="loader-status">Initializing the universe</p>
+        <div class="loader-track"><span class="loader-fill" id="loader-fill"></span></div>
+        <div class="loader-meta">
+          <span>3D PORTFOLIO / 2026</span>
+          <span><span id="loader-percent">0</span>%</span>
+        </div>
+      </div>
     </div>
+
+    <!-- ============ Chrome ============ -->
+    <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+    <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+    <div id="canvas-container" aria-hidden="true"></div>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="#home" class="brand" aria-label="Areef Rasool — back to top">
+          <span class="brand-mark">AR</span>
+          <span class="brand-text">Areef<span class="brand-accent">Rasool</span></span>
+        </a>
+
+        <nav class="nav" id="nav-menu" aria-label="Primary navigation">
+          <a href="#about" class="nav-link" data-nav-link="about"><span class="nav-num">01</span>About</a>
+          <a href="#projects" class="nav-link" data-nav-link="projects"><span class="nav-num">02</span>Projects</a>
+          <a href="#archive" class="nav-link" data-nav-link="archive"><span class="nav-num">03</span>Archive</a>
+          <a href="#contact" class="nav-link" data-nav-link="contact"><span class="nav-num">04</span>Contact</a>
+          <a href="https://github.com/AreefRasool" class="nav-link nav-link--ext" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#contact" class="btn btn-primary btn-sm header-cta">Let's talk <span aria-hidden="true">↗</span></a>
+          <button
+            class="nav-toggle"
+            id="nav-toggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="nav-menu"
+          >
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ Main ============ -->
+    <main id="main-content">
+      <!-- HERO -->
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="hero-fallback-orb" aria-hidden="true"></div>
+        <div class="hero-vignette" aria-hidden="true"></div>
+
+        <div class="container hero-inner">
+          <div class="hero-content">
+            <p class="eyebrow hero-eyebrow">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Hello, I'm <strong>Areef Rasool</strong>
+              <span class="eyebrow-divider">/</span>
+              AI &amp; Full-Stack Engineer
+            </p>
+
+            <h1 class="hero-title" id="hero-title">
+              <span class="hero-line"><span class="hero-line-inner">Building</span></span>
+              <span class="hero-line"><span class="hero-line-inner"><span class="grad-text">intelligent</span> systems</span></span>
+              <span class="hero-line"><span class="hero-line-inner">that feel <em class="serif-italic">alive.</em></span></span>
+            </h1>
+
+            <p class="hero-sub">
+              I turn hard problems in AI, data and multi-agent systems into fast, beautiful products — from LangGraph investigators and RAG assistants to 3D simulations and real-time analytics.
+            </p>
+
+            <div class="hero-cta">
+              <a href="#projects" class="btn btn-primary btn-lg">
+                <span>Explore my work</span>
+                <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <a href="https://github.com/AreefRasool" class="btn btn-ghost btn-lg" target="_blank" rel="noopener noreferrer">
+                <span>View GitHub</span><span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <div class="hero-stats">
+              <div class="hero-stat">
+                <span class="hero-stat-num" data-count="12">12</span>
+                <span class="hero-stat-label">Projects shipped</span>
+              </div>
+              <div class="hero-stat">
+                <span class="hero-stat-num" data-count="4">4</span>
+                <span class="hero-stat-label">Live demos</span>
+              </div>
+              <div class="hero-stat">
+                <span class="hero-stat-num" data-count="119" data-suffix="+">119+</span>
+                <span class="hero-stat-label">GitHub contributions</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-chip" aria-hidden="true">
+            <span class="chip-dot"></span>
+            <span>Available for internships &amp; freelance</span>
+          </div>
+        </div>
+
+        <div class="hero-side" aria-hidden="true">
+          <span>AI / AGENTS</span><i></i><span>DATA / VISION</span><i></i><span>WEB / 3D</span>
+        </div>
+
+        <a href="#about" class="hero-scroll" aria-label="Scroll to about section">
+          <span class="hero-scroll-track"><span class="hero-scroll-thumb"></span></span>
+          <span>Scroll to explore</span>
+        </a>
+      </section>
+
+      <!-- TICKER -->
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <div class="ticker-group">
+            <span>Multi-Agent Systems</span><i>✦</i>
+            <span>Computer Vision</span><i>✦</i>
+            <span>RAG Pipelines</span><i>✦</i>
+            <span>Data Engineering</span><i>✦</i>
+            <span>Three.js Worlds</span><i>✦</i>
+            <span>Full-Stack AI</span><i>✦</i>
+            <span>Creative Development</span><i>✦</i>
+          </div>
+          <div class="ticker-group">
+            <span>Multi-Agent Systems</span><i>✦</i>
+            <span>Computer Vision</span><i>✦</i>
+            <span>RAG Pipelines</span><i>✦</i>
+            <span>Data Engineering</span><i>✦</i>
+            <span>Three.js Worlds</span><i>✦</i>
+            <span>Full-Stack AI</span><i>✦</i>
+            <span>Creative Development</span><i>✦</i>
+          </div>
+        </div>
+      </div>
+
+      <!-- ABOUT -->
+      <section class="section about-section" id="about" data-section="about">
+        <div class="container">
+          <header class="section-head reveal">
+            <p class="section-kicker"><span>01</span> About me</p>
+            <h2 class="section-title">Engineer by training.<br /><em class="grad-text">Builder</em> by obsession.</h2>
+            <p class="section-lead">
+              I sit at the intersection of artificial intelligence, data and product design — turning research ideas into interfaces people actually enjoy using.
+            </p>
+          </header>
+
+          <div class="about-layout">
+            <div class="about-copy reveal">
+              <p>
+                I'm <strong>Areef Rasool</strong>, an AI/ML engineer and full-stack developer based in Pakistan. My work spans <strong>multi-agent systems</strong>, retrieval-augmented generation, computer vision and big-data pipelines.
+              </p>
+              <p>
+                I care about both sides of a product: the model doing the thinking and the interface that makes it feel effortless. That's why my projects pair LangGraph, PySpark and YOLOv8 with React dashboards, 3D simulations and considered visual design.
+              </p>
+              <p>
+                From a self-reflective incident investigator to an earthquake search-and-rescue command centre, every build here started as a real question — and ended as something shipped.
+              </p>
+              <div class="about-tags">
+                <span class="pill">AI &amp; Agents</span>
+                <span class="pill">Computer Vision</span>
+                <span class="pill">Big Data</span>
+                <span class="pill">Analytics</span>
+                <span class="pill">Creative Web</span>
+              </div>
+            </div>
+
+            <div class="terminal reveal" aria-label="Quick profile of Areef Rasool">
+              <div class="terminal-bar">
+                <span class="terminal-dots"><i></i><i></i><i></i></span>
+                <span class="terminal-title">areef@portfolio — zsh</span>
+                <span class="terminal-live"><i></i> online</span>
+              </div>
+              <div class="terminal-body">
+                <p><span class="t-prompt">➜</span> <span class="t-cmd">whoami</span></p>
+                <p class="t-out">Areef Rasool · AI/ML Engineer &amp; Full-Stack Developer</p>
+                <p><span class="t-prompt">➜</span> <span class="t-cmd">cat focus.json</span></p>
+                <pre class="t-code">{
+  <span class="t-key">"agents"</span>: <span class="t-str">"LangGraph · Contract Net · RAG"</span>,
+  <span class="t-key">"vision"</span>: <span class="t-str">"YOLOv8 · OpenCV · Plotly"</span>,
+  <span class="t-key">"data"</span>:   <span class="t-str">"PySpark · Kafka · Power BI"</span>,
+  <span class="t-key">"web"</span>:    <span class="t-str">"Three.js · React · FastAPI"</span>
+}</pre>
+                <p><span class="t-prompt">➜</span> <span class="t-cmd">status --availability</span></p>
+                <p class="t-out t-out--ok"><span class="t-dot"></span>Open to internships, freelance &amp; full-time roles</p>
+                <p><span class="t-prompt">➜</span> <span class="t-cmd">echo $MISSION</span></p>
+                <p class="t-out t-out--accent">"Build intelligent systems that feel alive."</p>
+                <p><span class="t-prompt">➜</span> <span class="t-cursor"></span></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats -->
+          <div class="stat-grid">
+            <div class="stat-card reveal">
+              <span class="stat-num" data-count="12">12</span>
+              <span class="stat-label">Projects shipped across AI, data, agents and web</span>
+            </div>
+            <div class="stat-card reveal">
+              <span class="stat-num" data-count="4">4</span>
+              <span class="stat-label">Live deployments on Vercel, ready to click and try</span>
+            </div>
+            <div class="stat-card reveal">
+              <span class="stat-num" data-count="119" data-suffix="+">119+</span>
+              <span class="stat-label">GitHub contributions in the last year</span>
+            </div>
+            <div class="stat-card reveal">
+              <span class="stat-num" data-count="3">3</span>
+              <span class="stat-label">GitHub achievements unlocked along the way</span>
+            </div>
+          </div>
+
+          <!-- Stack -->
+          <div class="stack">
+            <div class="stack-head reveal">
+              <span class="stack-title">The toolbox</span>
+              <span class="stack-rule"></span>
+              <span class="stack-note">Tools I reach for every day</span>
+            </div>
+            <div class="stack-grid">
+              <div class="stack-card reveal">
+                <div class="stack-card-head">
+                  <span class="stack-icon stack-icon--cyan">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="1.6"/><circle cx="19" cy="6" r="1.6"/><circle cx="5" cy="18" r="1.6"/><circle cx="19" cy="18" r="1.6"/><path d="M6.3 7.1l3.3 3M17.7 7.1l-3.3 3M6.3 16.9l3.3-3M17.7 16.9l-3.3-3"/></svg>
+                  </span>
+                  <h3>AI &amp; Agents</h3>
+                </div>
+                <div class="chip-row">
+                  <span>Python</span><span>LangGraph</span><span>LangChain</span><span>Gemini</span><span>RAG</span><span>FAISS</span><span>ChromaDB</span>
+                </div>
+              </div>
+              <div class="stack-card reveal">
+                <div class="stack-card-head">
+                  <span class="stack-icon stack-icon--gold">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+                  </span>
+                  <h3>Data &amp; Streaming</h3>
+                </div>
+                <div class="chip-row">
+                  <span>PySpark</span><span>Kafka</span><span>Pandas</span><span>scikit-learn</span><span>Power BI</span><span>SQL</span>
+                </div>
+              </div>
+              <div class="stack-card reveal">
+                <div class="stack-card-head">
+                  <span class="stack-icon stack-icon--violet">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </span>
+                  <h3>Vision &amp; Web</h3>
+                </div>
+                <div class="chip-row">
+                  <span>YOLOv8</span><span>OpenCV</span><span>React</span><span>TypeScript</span><span>Three.js</span><span>GSAP</span>
+                </div>
+              </div>
+              <div class="stack-card reveal">
+                <div class="stack-card-head">
+                  <span class="stack-icon stack-icon--green">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg>
+                  </span>
+                  <h3>Backend &amp; Cloud</h3>
+                </div>
+                <div class="chip-row">
+                  <span>FastAPI</span><span>Flask</span><span>Node.js</span><span>SQLite</span><span>Vercel</span><span>GitHub</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section class="section projects-section" id="projects" data-section="projects">
+        <div class="container">
+          <header class="section-head section-head--split reveal">
+            <div>
+              <p class="section-kicker"><span>02</span> Selected work</p>
+              <h2 class="section-title">Projects that think,<br />see &amp; <em class="grad-text">ship.</em></h2>
+            </div>
+            <div class="section-head-aside">
+              <p class="section-lead">
+                A living map of things I've built: multi-agent frameworks, RAG assistants, vision dashboards, streaming pipelines and 3D simulations.
+              </p>
+              <p class="section-meta"><span id="project-count">12</span> projects · <span>4</span> live demos · every one clickable</p>
+            </div>
+          </header>
+
+          <!-- 3D project universe -->
+          <div class="universe-panel reveal">
+            <div class="universe-copy">
+              <p class="universe-label">INTERACTIVE 3D MAP</p>
+              <h3>Explore the <em class="grad-text">project universe.</em></h3>
+              <p class="universe-text">
+                Every glowing node is a project. Drag to spin the constellation, hover a node to inspect it, and click to launch the live product or its source code.
+              </p>
+              <div class="universe-legend" id="universe-legend"></div>
+              <a href="#projects-grid" class="universe-jump">Or browse the cards below <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="universe-stage" id="universe-stage">
+              <canvas id="universe-canvas" aria-label="Interactive 3D map of Areef Rasool's projects. Drag to orbit, hover a node, click to open."></canvas>
+              <div class="universe-tooltip" id="universe-tooltip" role="status" aria-live="polite"></div>
+              <div class="universe-hint" aria-hidden="true">
+                <span class="universe-mouse"><i></i></span>
+                <span>Drag to orbit · Hover a node · Click to open</span>
+              </div>
+              <div class="universe-fallback" id="universe-fallback">
+                <span class="universe-fallback-orb"></span>
+                <p>Interactive 3D map needs WebGL. Browse every project in the cards below.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filters -->
+          <div class="filter-row reveal">
+            <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filter projects by category">
+              <button class="filter-btn is-active" type="button" role="tab" aria-selected="true" data-filter="all">All work <span>12</span></button>
+              <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="ai">AI &amp; Agents <span>6</span></button>
+              <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="data">Data &amp; Analytics <span>3</span></button>
+              <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="web">Web &amp; Systems <span>3</span></button>
+            </div>
+            <p class="filter-result" id="filter-result" aria-live="polite">Showing all 12 projects</p>
+          </div>
+
+          <div id="projects-grid" class="projects-grid"></div>
+        </div>
+      </section>
+
+      <!-- COURSEWORK ARCHIVE -->
+      <section class="section archive-section" id="archive" data-section="archive">
+        <div class="container">
+          <header class="section-head reveal">
+            <p class="section-kicker"><span>03</span> Coursework archive</p>
+            <h2 class="section-title">The receipts behind<br />the <em class="grad-text">models.</em></h2>
+            <p class="section-lead">
+              Every BDA and ABM assignment, notebook, report and dashboard — published on GitHub, documented, and one click away.
+            </p>
+          </header>
+          <div class="archive-grid" id="archive-grid"></div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="section contact-section" id="contact" data-section="contact">
+        <div class="container">
+          <div class="contact-card reveal">
+            <div class="contact-glow" aria-hidden="true"></div>
+            <div class="contact-orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="contact-content">
+              <p class="section-kicker"><span>04</span> Contact</p>
+              <h2 class="contact-title">Have an idea?<br />Let's build something <em class="serif-italic">intelligent.</em></h2>
+              <p class="contact-lead">
+                I'm open to internships, freelance builds and full-time roles across AI/ML, data and creative engineering. Tell me what you're working on — I usually reply within a day.
+              </p>
+              <div class="contact-actions">
+                <a class="btn btn-primary btn-lg" href="mailto:areefrasool@gmail.com">
+                  <span>Email me</span>
+                  <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+                <button class="btn btn-ghost btn-lg" id="copy-email" type="button" data-email="areefrasool@gmail.com">
+                  <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><rect x="7" y="7" width="9" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 13V5a2 2 0 012-2h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                  <span id="copy-email-label">Copy email</span>
+                </button>
+              </div>
+              <div class="contact-socials">
+                <a href="https://github.com/AreefRasool" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span aria-hidden="true">↗</span></a>
+                <a href="https://www.linkedin.com/in/areefrasool/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span aria-hidden="true">↗</span></a>
+                <a href="mailto:areefrasool@gmail.com"><span>areefrasool@gmail.com</span><span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <div class="footer-brand">
+            <span class="brand-mark">AR</span>
+            <div>
+              <p class="footer-name">Areef Rasool</p>
+              <p class="footer-role">AI/ML Engineer &amp; Full-Stack Developer</p>
+            </div>
+          </div>
+          <p class="footer-note">
+            Designed &amp; built from scratch with <strong>Three.js</strong>, <strong>GSAP</strong> and <strong>Vite</strong>. No templates.
+          </p>
+          <p class="footer-copy">© <span id="year">2026</span> Areef Rasool. All rights reserved.</p>
+          <a href="#home" class="footer-top" aria-label="Back to top">Back to top <span aria-hidden="true">↑</span></a>
+        </div>
+      </footer>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script type="module" src="/src/main.js"></script>
   </body>

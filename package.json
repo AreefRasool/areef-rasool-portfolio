@@ -1,8 +1,8 @@
 {
   "name": "areef-rasool-portfolio",
   "private": true,
-  "version": "2.0.0",
-  "description": "3D Web-based Portfolio of Areef Rasool — AI/ML Engineer & Developer",
+  "version": "3.0.0",
+  "description": "3D Web Portfolio of Areef Rasool — AI/ML Engineer & Full-Stack Developer",
   "type": "module",
   "scripts": {
     "dev": "vite",

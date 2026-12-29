@@ -1,138 +1,307 @@
 /**
- * Project data for Areef Rasool's 3D portfolio.
- *
- * Each project includes:
- *  - id        : stable identifier (used as a React-free DOM key / aria id)
- *  - title     : display name
- *  - category  : domain tag (AI/ML, Computer Vision, Data Analytics, etc.)
- *  - desc      : short description shown on the card
- *  - type      : 'live' (Vercel deployment) | 'repo' (GitHub source)
- *  - url       : link to open when the card is clicked
- *  - color     : accent color used for the card badge / 3D node tint
- *  - featured  : whether to show in the featured grid
- *
- * Sources:
- *   - GitHub: https://github.com/AreefRasool  (existing repos)
- *   - Local downloads: C:\Users\areef\Downloads\  (faultlens-ai, project/DocuMind AI,
- *     Smart Food Delivery, UONE-Model4.0) — these are being published to GitHub
- *     and deployed to Vercel as part of this portfolio setup.
+ * projects.js — single source of truth for the portfolio.
+ * Every card, the 3D project universe, and the coursework archive read from here.
  */
+
+export const FILTERS = [
+  { id: 'all', label: 'All work' },
+  { id: 'ai', label: 'AI & Agents' },
+  { id: 'data', label: 'Data & Analytics' },
+  { id: 'web', label: 'Web & Systems' },
+];
+
 export const PROJECTS = [
   {
     id: 'faultlens-ai',
     title: 'FaultLens AI',
     category: 'Multi-Agent Systems',
-    desc:
-      'Adaptive, self-reflective multi-agent framework for evidence-based incident investigation and root cause analysis. Four role-specific agents, LangGraph orchestration, 60 synthetic cases, React/TypeScript dashboard.',
-    type: 'live',
-    url: 'https://frontend-eta-cyan-65.vercel.app',
-    color: '#22c55e',
-    featured: true,
+    group: 'ai',
+    year: '2026',
+    badge: 'Live demo',
+    desc: 'A self-reflective multi-agent framework for evidence-based incident investigation. Four specialist roles, LangGraph orchestration, 60 synthetic cases and seven reasoning methods inside a React/TypeScript command center.',
+    tags: ['LangGraph', 'React', 'TypeScript', 'Multi-Agent'],
+    live: 'https://frontend-eta-cyan-65.vercel.app',
+    repo: 'https://github.com/AreefRasool/faultlens-ai',
+    art: 'lens',
+    color: '#34d399',
+    color2: '#a3e635',
   },
   {
     id: 'insight-ai',
     title: 'InsightAI',
     category: 'AI / Analytics',
-    desc:
-      'AI-powered analytics dashboard for business intelligence and data insights. Featured project on GitHub.',
-    type: 'repo',
-    url: 'https://github.com/AreefRasool/Insight-AI',
+    group: 'data',
+    year: '2025',
+    badge: 'Open source',
+    desc: 'Offline-first analytics workspace that turns raw CSVs into automated cleaning, statistical testing, machine learning, forecasting and an executive-ready BI report — no API keys required.',
+    tags: ['Python', 'Pandas', 'scikit-learn', 'Gradio'],
+    live: null,
+    repo: 'https://github.com/AreefRasool/Insight-AI',
+    art: 'charts',
     color: '#38bdf8',
-    featured: true,
+    color2: '#818cf8',
   },
   {
     id: 'visionscope-ai',
     title: 'VisionScope AI',
     category: 'Computer Vision',
-    desc:
-      'Computer vision pipeline for image understanding and analysis. Built with YOLO/OpenCV. Featured project on GitHub.',
-    type: 'repo',
-    url: 'https://github.com/AreefRasool/VisionScope-AI',
+    group: 'ai',
+    year: '2025',
+    badge: 'Open source',
+    desc: 'Enterprise-grade YOLOv8 object-detection dashboard with live confidence analytics, class filtering, detection history, summary reports and webcam inference.',
+    tags: ['YOLOv8', 'OpenCV', 'Plotly', 'Gradio'],
+    live: null,
+    repo: 'https://github.com/AreefRasool/VisionScope-AI',
+    art: 'vision',
     color: '#818cf8',
-    featured: true,
+    color2: '#22d3ee',
   },
   {
-    id: 'codewire-pro',
-    title: 'CodeWire Pro',
-    category: 'Engineering Tools',
-    desc:
-      'Power systems engineering toolbox — voltage drop calculations, PDF report generation, and electrical design utilities.',
-    type: 'repo',
-    url: 'https://github.com/AreefRasool/CodeWirePro',
-    color: '#f59e0b',
-    featured: true,
+    id: 'documind-ai',
+    title: 'DocuMind AI',
+    category: 'Retrieval-Augmented Generation',
+    group: 'ai',
+    year: '2025',
+    badge: 'Notebook',
+    desc: 'A RAG PDF assistant built with Gemini, LangChain and ChromaDB. Upload documents, ask grounded questions, and get answers backed by page-level citations and confidence scores.',
+    tags: ['Gemini', 'LangChain', 'ChromaDB', 'RAG'],
+    live: null,
+    repo: 'https://github.com/AreefRasool/documind-ai',
+    art: 'documind',
+    color: '#818cf8',
+    color2: '#c084fc',
+  },
+  {
+    id: 'smart-food-delivery',
+    title: 'Smart Food Delivery Agent',
+    category: 'Agent-Based Modeling · ABM A1',
+    group: 'ai',
+    year: '2026',
+    badge: 'Live demo',
+    desc: 'Seven single-agent architectures — from reflex to learning — solve the same three-route delivery problem, compared side by side in an interactive simulator.',
+    tags: ['Python', 'ABM', 'Agent Architectures', 'Simulation'],
+    live: 'https://ui-gamma-nine-74.vercel.app',
+    repo: 'https://github.com/AreefRasool/smart-food-delivery',
+    art: 'food',
+    color: '#fb923c',
+    color2: '#f43f5e',
+  },
+  {
+    id: 'earthquake-mas',
+    title: 'EARTHGUARD Earthquake MAS',
+    category: 'Search & Rescue Simulation · ABM A4',
+    group: 'ai',
+    year: '2026',
+    badge: 'Live demo',
+    desc: 'A 3D command center for post-earthquake search and rescue. Agents bid for tasks with Contract Net, route through debris with A* and stay safe under guardrails.',
+    tags: ['Multi-Agent', 'Contract Net', 'A*', 'Three.js'],
+    live: 'https://earthquake-mas.vercel.app',
+    repo: 'https://github.com/AreefRasool/abm-coursework',
+    art: 'quake',
+    color: '#fb923c',
+    color2: '#ef4444',
+  },
+  {
+    id: 'bda-coursework',
+    title: 'BDA Analytics Coursework',
+    category: 'Big Data & Business Analytics',
+    group: 'data',
+    year: '2026',
+    badge: 'Coursework',
+    desc: 'An end-to-end analytics portfolio: PySpark ML, Spark SQL, a Kafka + FAISS + Flask ICU sepsis early-warning capstone, and a Power BI retail intelligence report.',
+    tags: ['PySpark', 'Kafka', 'RAG', 'Power BI'],
+    live: null,
+    repo: 'https://github.com/AreefRasool/bda-coursework',
+    art: 'dashboard',
+    color: '#facc15',
+    color2: '#22d3ee',
   },
   {
     id: 'devscope-ai',
     title: 'DevScope AI',
-    category: 'Developer Tools',
-    desc:
-      'Developer analytics and GitHub data visualization tool using Plotly and the GitHub API.',
-    type: 'repo',
-    url: 'https://github.com/AreefRasool/DevScope-AI',
+    category: 'Developer Intelligence',
+    group: 'data',
+    year: '2025',
+    badge: 'Open source',
+    desc: 'Recruiter-style GitHub profile intelligence: grades any developer from A+ to F with repository scoring, language distribution, top-repo analysis and activity trends.',
+    tags: ['Python', 'GitHub API', 'Plotly', 'Gradio'],
+    live: null,
+    repo: 'https://github.com/AreefRasool/DevScope-AI',
+    art: 'devscope',
     color: '#a855f7',
-    featured: true,
+    color2: '#ec4899',
   },
   {
     id: 'resumeiq',
     title: 'ResumeIQ',
     category: 'AI / NLP',
-    desc:
-      'AI resume parser and ATS checker built with Gradio, processing PDFs and evaluating resumes against job descriptions.',
-    type: 'repo',
-    url: 'https://github.com/AreefRasool/ResumeIQ',
-    color: '#ef4444',
-    featured: true,
+    group: 'ai',
+    year: '2025',
+    badge: 'Open source',
+    desc: 'ATS-style resume analyzer that parses PDFs, scores role fit, detects skills and returns concrete rewrite suggestions through a clean, interactive dashboard.',
+    tags: ['Gemini', 'PyMuPDF', 'NLP', 'Gradio'],
+    live: null,
+    repo: 'https://github.com/AreefRasool/ResumeIQ',
+    art: 'resume',
+    color: '#fb7185',
+    color2: '#f59e0b',
   },
   {
-    id: 'parallelcare',
-    title: 'ParallelCare',
-    category: 'Healthcare AI',
-    desc:
-      'Healthcare-focused AI application for patient care coordination and parallel processing of medical data.',
-    type: 'repo',
-    url: 'https://github.com/AreefRasool/ParallelCare',
-    color: '#10b981',
-    featured: false,
-  },
-  {
-    id: 'documind-ai',
-    title: 'DocuMind AI',
-    category: 'AI / RAG',
-    desc:
-      'Retrieval-Augmented Generation PDF chatbot using Google Gemini, LangChain, and ChromaDB. Chat with your documents with source citations.',
-    type: 'repo',
-    url: 'https://github.com/AreefRasool/DocuMind-AI',
-    color: '#6366f1',
-    featured: false,
-  },
-  {
-    id: 'smart-food-delivery',
-    title: 'Smart Food Delivery Agent',
-    category: 'Agent-Based Modeling',
-    desc:
-      'Seven single-agent architectures (reflex, model-based, goal-based, utility-based, learning, hierarchical, contextual) solving the same food-delivery routing problem. Interactive Python demo.',
-    type: 'live',
-    url: 'https://ui-gamma-nine-74.vercel.app',
-    color: '#f97316',
-    featured: false,
+    id: 'codewire-pro',
+    title: 'CodeWire Pro',
+    category: 'Engineering Tools',
+    group: 'web',
+    year: '2025',
+    badge: 'Open source',
+    desc: 'Electrical engineering compliance hub for voltage drop, wire sizing, conduit fill and ampacity — with live Plotly analytics and client-ready PDF reports.',
+    tags: ['Python', 'Plotly', 'Electrical', 'PDF Reports'],
+    live: null,
+    repo: 'https://github.com/AreefRasool/CodeWirePro',
+    art: 'circuit',
+    color: '#f59e0b',
+    color2: '#fde047',
   },
   {
     id: 'uone-model4',
     title: 'UONE Model 4.0',
     category: 'Web Application',
-    desc:
-      'Secure customer verification workspace with campaign management, token billing, and audit logs. Desktop-gated web application.',
-    type: 'live',
-    url: 'https://web-pied-zeta-25.vercel.app',
+    group: 'web',
+    year: '2026',
+    badge: 'Live demo',
+    desc: 'A gated customer-verification workspace with campaign management, token billing, audit trails and a focused mission-control interface.',
+    tags: ['Web App', 'Campaigns', 'Billing', 'Audit Logs'],
+    live: 'https://web-pied-zeta-25.vercel.app',
+    repo: 'https://github.com/AreefRasool/uone-model4-0',
+    art: 'vault',
     color: '#0ea5e9',
-    featured: false,
+    color2: '#22d3ee',
+  },
+  {
+    id: 'parallelcare',
+    title: 'ParallelCare',
+    category: 'High-Performance Computing',
+    group: 'web',
+    year: '2025',
+    badge: 'Open source',
+    desc: 'Hospital queue management in C: 50,000 patient records, priority scheduling and rigorous benchmarks across sequential code, Pthreads, OpenMP and MPI.',
+    tags: ['C', 'Pthreads', 'OpenMP', 'MPI'],
+    live: null,
+    repo: 'https://github.com/AreefRasool/ParallelCare',
+    art: 'threads',
+    color: '#10b981',
+    color2: '#34d399',
   },
 ];
 
-export function getFeaturedProjects() {
-  return PROJECTS.filter((p) => p.featured);
-}
+/* ------------------------------------------------------------------ */
+/*  Coursework archive — every BDA / ABM deliverable, linked           */
+/* ------------------------------------------------------------------ */
+const BDA = 'https://github.com/AreefRasool/bda-coursework';
+const BDA_BLOB = `${BDA}/blob/main`;
+const ABM = 'https://github.com/AreefRasool/abm-coursework';
+const ABM_BLOB = `${ABM}/blob/main`;
+
+export const COURSEWORK = [
+  {
+    id: 'bda',
+    code: 'BDA',
+    name: 'Big Data & Business Analytics',
+    tagline: 'From Spark pipelines to Power BI stories.',
+    summary:
+      'Four assignments and a four-week capstone moving from PySpark ML workflows and Spark SQL to Kafka streaming, RAG clinical support, a Flask ICU dashboard and a Power BI retail report.',
+    repo: BDA,
+    color: '#facc15',
+    accent2: '#22d3ee',
+    stats: ['4 assignments', '5 notebooks', 'Power BI', 'Flask + Kafka'],
+    items: [
+      {
+        title: 'Capstone — Real-Time Sepsis Early Warning & ICU Monitoring',
+        meta: 'Weeks 1–4 · PySpark · Kafka · FAISS · LangChain · Flask',
+        desc: 'Processes PhysioNet 2019 sepsis records, streams ICU events through Kafka into Spark Structured Streaming, scores risk, powers a FAISS + LangChain RAG doctor query layer and serves a Flask dashboard.',
+        links: [
+          { label: 'Final notebook', url: `${BDA_BLOB}/capstone-sepsis-early-warning/notebooks/capstone-final.ipynb`, primary: true },
+          { label: 'Final report', url: `${BDA_BLOB}/capstone-sepsis-early-warning/reports/final-report.pdf` },
+          { label: 'User manual', url: `${BDA_BLOB}/capstone-sepsis-early-warning/reports/user-manual.pdf` },
+          { label: 'Proposal', url: `${BDA_BLOB}/capstone-sepsis-early-warning/reports/project-proposal.docx` },
+          { label: 'Week 1', url: `${BDA_BLOB}/capstone-sepsis-early-warning/notebooks/weekly/week-1-data-prep.ipynb` },
+          { label: 'Week 2', url: `${BDA_BLOB}/capstone-sepsis-early-warning/notebooks/weekly/week-2-kafka-streaming.ipynb` },
+          { label: 'Week 3', url: `${BDA_BLOB}/capstone-sepsis-early-warning/notebooks/weekly/week-3-risk-rag-agents.ipynb` },
+          { label: 'Week 4', url: `${BDA_BLOB}/capstone-sepsis-early-warning/notebooks/weekly/week-4-flask-dashboard.ipynb` },
+          { label: 'Slides W1', url: `${BDA_BLOB}/capstone-sepsis-early-warning/reports/week-1-presentation.pptx` },
+          { label: 'Slides W2', url: `${BDA_BLOB}/capstone-sepsis-early-warning/reports/week-2-presentation.pptx` },
+        ],
+      },
+      {
+        title: 'Assignment 4 — Online Retail Analytics & Power BI Dashboard',
+        meta: 'Pandas · scikit-learn · XGBoost · Power BI',
+        desc: 'Cleans ~540k UCI Online Retail transactions, engineers revenue and time features, explores monthly sales and customer behaviour, and ships an interactive Power BI report.',
+        links: [
+          { label: 'Notebook', url: `${BDA_BLOB}/assignments/assignment-4-retail-powerbi/online-retail-analysis.ipynb`, primary: true },
+          { label: 'Power BI (.pbix)', url: `${BDA_BLOB}/assignments/assignment-4-retail-powerbi/online-retail-dashboard.pbix` },
+          { label: 'Report PDF', url: `${BDA_BLOB}/assignments/assignment-4-retail-powerbi/report.pdf` },
+          { label: 'Report DOCX', url: `${BDA_BLOB}/assignments/assignment-4-retail-powerbi/report.docx` },
+        ],
+      },
+      {
+        title: 'Assignment 3 — Customer Behaviour Analysis',
+        meta: 'PySpark · Spark SQL · Logistic Regression',
+        desc: 'Loads Mall Customers data into Spark, runs SQL analysis on income and spending, then builds a classification pipeline over age, income and spending score.',
+        links: [
+          { label: 'Notebook', url: `${BDA_BLOB}/assignments/assignment-3-customer-behavior/customer-behavior-spark.ipynb`, primary: true },
+          { label: 'Report PDF', url: `${BDA_BLOB}/assignments/assignment-3-customer-behavior/report.pdf` },
+          { label: 'Report DOCX', url: `${BDA_BLOB}/assignments/assignment-3-customer-behavior/report.docx` },
+        ],
+      },
+      {
+        title: 'Assignment 2 — PySpark ML Workflow',
+        meta: 'PySpark MLlib · Feature Engineering',
+        desc: 'Predicts student exam performance with StringIndexer, OneHotEncoder, VectorAssembler, StandardScaler and LinearRegression.',
+        links: [
+          { label: 'Notebook', url: `${BDA_BLOB}/assignments/assignment-2-pyspark-ml/pyspark-ml-workflow.ipynb`, primary: true },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'abm',
+    code: 'ABM',
+    name: 'Agent-Based Modeling',
+    tagline: 'Seven agent minds and one earthquake rescue squad.',
+    summary:
+      'Two assignments that move from comparing single-agent architectures on a delivery-routing problem to coordinating a full multi-agent search-and-rescue simulation with a 3D command center.',
+    repo: ABM,
+    color: '#fb923c',
+    accent2: '#f43f5e',
+    stats: ['2 assignments', '7 agent architectures', '4 × 5 experiment runs', '3D command center'],
+    items: [
+      {
+        title: 'Assignment 4 — EARTHGUARD Earthquake Search & Rescue MAS',
+        meta: 'Contract Net · A* · Guardrails · Three.js · Chart.js',
+        desc: 'A disaster-response multi-agent system: agents bid for rescue tasks, plan routes through blocked sectors, obey capacity and fatigue guardrails and recover from failures. Includes 4 configurations × 5 seeds and a standalone 3D command center.',
+        links: [
+          { label: 'Live simulator', url: 'https://earthquake-mas.vercel.app', primary: true },
+          { label: 'Notebook', url: `${ABM_BLOB}/assignment-4-earthquake-mas/Assignment4_Earthquake_MAS.ipynb` },
+          { label: 'HTML source', url: `${ABM_BLOB}/assignment-4-earthquake-mas/earthquake_mas.html` },
+          { label: 'Report PDF', url: `${ABM_BLOB}/assignment-4-earthquake-mas/report.pdf` },
+          { label: 'Results CSV', url: `${ABM_BLOB}/assignment-4-earthquake-mas/results/summary.csv` },
+          { label: 'Comparison chart', url: `${ABM_BLOB}/assignment-4-earthquake-mas/results/comparison.png` },
+          { label: 'Event logs', url: `${ABM_BLOB}/assignment-4-earthquake-mas/results/event_logs.json` },
+        ],
+      },
+      {
+        title: 'Assignment 1 — Smart Food Delivery Agent',
+        meta: 'Reflex · Model-based · Goal-based · Utility · Learning · Hierarchical · Contextual',
+        desc: 'Seven single-agent architectures solve the same food-delivery routing decision across three test cases, with an interactive web simulator and a written analysis.',
+        links: [
+          { label: 'Live simulator', url: 'https://ui-gamma-nine-74.vercel.app', primary: true },
+          { label: 'Notebook', url: `${ABM_BLOB}/assignment-1-agent-architectures/ABM_A1.ipynb` },
+          { label: 'Report PDF', url: `${ABM_BLOB}/assignment-1-agent-architectures/assignment-report.pdf` },
+          { label: 'Code repository', url: 'https://github.com/AreefRasool/smart-food-delivery' },
+        ],
+      },
+    ],
+  },
+];
 
 export function getProjectById(id) {
   return PROJECTS.find((p) => p.id === id);

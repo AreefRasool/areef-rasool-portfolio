@@ -1,105 +1,121 @@
 /**
- * Starfield.js
- * Rich 3D starfield with depth, varied sizes, subtle twinkle, and slow drift.
- * Gives the portfolio a deep space aesthetic.
+ * Starfield.js — GPU-driven starfield. Positions are static; twinkle and
+ * colour shimmering happen in the vertex/fragment shaders (cheap + smooth).
  */
 import * as THREE from 'three';
 
+const vertexShader = /* glsl */ `
+  attribute float aSize;
+  attribute float aPhase;
+  attribute vec3 aColor;
+  uniform float uTime;
+  uniform float uPixelRatio;
+  varying vec3 vColor;
+  varying float vTwinkle;
+
+  void main() {
+    vec4 mv = modelViewMatrix * vec4(position, 1.0);
+    gl_Position = projectionMatrix * mv;
+    gl_PointSize = aSize * uPixelRatio * (28.0 / max(-mv.z, 1.0));
+    vColor = aColor;
+    vTwinkle = 0.55 + 0.45 * sin(uTime * (0.5 + fract(aPhase) * 1.6) + aPhase);
+  }
+`;
+
+const fragmentShader = /* glsl */ `
+  precision highp float;
+  varying vec3 vColor;
+  varying float vTwinkle;
+
+  void main() {
+    vec2 c = gl_PointCoord - 0.5;
+    float d = length(c);
+    float halo = smoothstep(0.5, 0.0, d);
+    float core = smoothstep(0.16, 0.0, d);
+    float alpha = (halo * halo * 0.65 + core * 0.7) * vTwinkle;
+    if (alpha < 0.01) discard;
+    gl_FragColor = vec4(vColor * (0.85 + vTwinkle * 0.7), alpha);
+  }
+`;
+
 export class Starfield {
-  constructor({ count = 3500, radius = 140 } = {}) {
+  constructor({ count = 3200, radius = 58 } = {}) {
     this.count = count;
     this.radius = radius;
-    this.mesh = null;
-    this.time = 0;
+    this.points = null;
+    this.material = null;
   }
 
   onAdd(scene) {
-    const geometry = new THREE.BufferGeometry();
     const positions = new Float32Array(this.count * 3);
-    const sizes = new Float32Array(this.count);
     const colors = new Float32Array(this.count * 3);
-    const twinkleOffset = new Float32Array(this.count);
+    const sizes = new Float32Array(this.count);
+    const phases = new Float32Array(this.count);
 
-    const colorPalette = [
-      new THREE.Color(0xffffff),
-      new THREE.Color(0x22d3ee), // cyan
-      new THREE.Color(0xa78bfa), // violet
-      new THREE.Color(0x34d399), // green
-      new THREE.Color(0xf87171), // red (rare)
+    const palette = [
+      new THREE.Color('#ffffff'),
+      new THREE.Color('#cfe8ff'),
+      new THREE.Color('#7dd3fc'),
+      new THREE.Color('#c4b5fd'),
+      new THREE.Color('#fde68a'),
     ];
 
     for (let i = 0; i < this.count; i++) {
-      // Spherical shell distribution
-      const u = Math.random();
-      const v = Math.random();
-      const theta = 2 * Math.PI * u;
-      const phi = Math.acos(2 * v - 1);
-      const r = this.radius * 0.5 + Math.random() * (this.radius * 0.5);
+      // Uniform-ish distribution on a thick spherical shell
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      const minR = this.radius * 0.42;
+      const r = minR + Math.pow(Math.random(), 0.7) * (this.radius - minR);
 
       positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-      positions[i * 3 + 2] = r * Math.cos(phi);
+      positions[i * 3 + 1] = r * Math.cos(phi);
+      positions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
 
-      sizes[i] = Math.random() * (Math.random() < 0.85 ? 0.06 : 0.18);
+      const c = palette[Math.floor(Math.random() * palette.length)];
+      const dim = 0.55 + Math.random() * 0.55;
+      colors[i * 3] = c.r * dim;
+      colors[i * 3 + 1] = c.g * dim;
+      colors[i * 3 + 2] = c.b * dim;
 
-      const c = colorPalette[Math.floor(Math.random() * colorPalette.length)];
-      colors[i * 3] = c.r;
-      colors[i * 3 + 1] = c.g;
-      colors[i * 3 + 2] = c.b;
-
-      twinkleOffset[i] = Math.random() * Math.PI * 2;
+      const big = Math.random() < 0.06;
+      sizes[i] = big ? 4.2 + Math.random() * 3.2 : 0.8 + Math.random() * 2.0;
+      phases[i] = Math.random() * Math.PI * 2;
     }
 
+    const geometry = new THREE.BufferGeometry();
     geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    geometry.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
-    geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-    geometry.setAttribute('twinkleOffset', new THREE.BufferAttribute(twinkleOffset, 1));
+    geometry.setAttribute('aColor', new THREE.BufferAttribute(colors, 3));
+    geometry.setAttribute('aSize', new THREE.BufferAttribute(sizes, 1));
+    geometry.setAttribute('aPhase', new THREE.BufferAttribute(phases, 1));
 
-    const material = new THREE.PointsMaterial({
-      size: 0.1,
-      sizeAttenuation: true,
-      vertexColors: true,
+    this.material = new THREE.ShaderMaterial({
+      vertexShader,
+      fragmentShader,
+      uniforms: {
+        uTime: { value: 0 },
+        uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) },
+      },
       transparent: true,
-      opacity: 0.85,
-      blending: THREE.AdditiveBlending,
       depthWrite: false,
+      blending: THREE.AdditiveBlending,
     });
 
-    this.mesh = new THREE.Points(geometry, material);
-    this.mesh.frustumCulled = false;
-    scene.add(this.mesh);
+    this.points = new THREE.Points(geometry, this.material);
+    this.points.frustumCulled = false;
+    this.points.rotation.z = 0.3;
+    scene.add(this.points);
   }
 
-  update(time, delta) {
-    if (!this.mesh) return;
-    this.time += delta;
-
-    const positions = this.mesh.geometry.attributes.position.array;
-    const sizes = this.mesh.geometry.attributes.size.array;
-    const twinkleOffsets = this.mesh.geometry.attributes.twinkleOffset.array;
-    const drift = Math.sin(this.time * 0.4) * 0.003;
-
-    // Slow rotation of the whole field
-    this.mesh.rotation.y += 0.002 * delta * 60;
-    this.mesh.rotation.x += 0.001 * delta * 60;
-
-    for (let i = 0; i < this.count; i++) {
-      positions[i * 3] += Math.cos(this.time + i) * 0.001 + drift * 0.3;
-      positions[i * 3 + 1] += Math.sin(this.time * 0.7 + i) * 0.001 + drift * 0.3;
-      positions[i * 3 + 2] += Math.sin(this.time + i * 1.3) * 0.001 + drift * 0.3;
-
-      const twinkle = 0.5 + 0.5 * Math.sin(this.time * 2 + twinkleOffsets[i]);
-      sizes[i] = 0.06 + twinkle * 0.12;
-    }
-
-    this.mesh.geometry.attributes.position.needsUpdate = true;
-    this.mesh.geometry.attributes.size.needsUpdate = true;
+  update(time) {
+    if (!this.points) return;
+    this.material.uniforms.uTime.value = time;
+    this.points.rotation.y = time * 0.006;
+    this.points.rotation.x = Math.sin(time * 0.05) * 0.04;
   }
 
   dispose() {
-    if (this.mesh) {
-      this.mesh.geometry.dispose();
-      this.mesh.material.dispose();
-    }
+    if (!this.points) return;
+    this.points.geometry.dispose();
+    this.material.dispose();
   }
 }
