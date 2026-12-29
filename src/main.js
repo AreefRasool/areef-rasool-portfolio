@@ -1,13 +1,13 @@
 /**
  * main.js
- * Portfolio entry point. Initializes Three.js 3D scene, handles UI
- * interactions (nav, scroll effects, project clicks), and exposes project
- * data to the DOM.
+ * Portfolio entry point. Three.js 3D experience: full-screen starfield,
+ * central planet, orbiting project nodes, holographic glow effects, and
+ * GSAP-powered scroll reveals + UI interactions.
  */
 import { Experience } from './three/Experience.js';
 import { Starfield } from './three/world/Starfield.js';
 import { Planet } from './three/world/Planet.js';
-import { ProjectNodes } from './three/world/ProjectNodes.js';
+import { ProjectOrbit } from './three/world/ProjectOrbit.js';
 import { PROJECTS, getFeaturedProjects } from './projects.js';
 
 /* ------------------------------------------------------------------ */
@@ -18,7 +18,6 @@ const header = document.querySelector('.header');
 const navToggle = document.querySelector('.nav-toggle');
 const navMenu = document.getElementById('nav-menu');
 const navLinks = document.querySelectorAll('.nav-menu a');
-const projectsGrid = document.getElementById('projects-grid');
 const yearEl = document.getElementById('year');
 
 /* ------------------------------------------------------------------ */
@@ -53,7 +52,6 @@ window.addEventListener('scroll', onScroll, { passive: true });
 function toggleMenu() {
   const open = navMenu.classList.toggle('open');
   navToggle.setAttribute('aria-expanded', open);
-  // Prevent body scroll when menu open
   document.body.style.overflow = open ? 'hidden' : '';
 }
 
@@ -84,13 +82,15 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
 });
 
 /* ------------------------------------------------------------------ */
-/*  Render project cards                                              */
+/*  Project cards: render + open on click / keyboard                  */
 /* ------------------------------------------------------------------ */
 function renderProjects() {
+  const projectsGrid = document.getElementById('projects-grid');
+  if (!projectsGrid) return;
   const featured = getFeaturedProjects();
   featured.forEach((project) => {
     const card = document.createElement('article');
-    card.className = 'project-card';
+    card.className = 'project-card reveal';
     card.setAttribute('role', 'link');
     card.setAttribute('aria-label', `Open ${project.title} — ${project.desc}`);
     card.setAttribute('tabindex', '0');
@@ -104,7 +104,9 @@ function renderProjects() {
     card.innerHTML = `
       <span class="project-badge ${typeClass}">${typeLabel}</span>
       <div class="project-thumb">
-        <div class="project-thumb-3d" id="thumb-${project.id}"></div>
+        <div class="project-thumb-3d">
+          <div class="project-glow"></div>
+        </div>
       </div>
       <div class="project-content">
         <div class="project-category">${project.category}</div>
@@ -117,7 +119,6 @@ function renderProjects() {
       </div>
     `;
 
-    // Click / keyboard activation
     const activate = () => openProject(project);
     card.addEventListener('click', activate);
     card.addEventListener('keydown', (e) => {
@@ -148,38 +149,57 @@ function openProject(project) {
 }
 
 /* ------------------------------------------------------------------ */
+/*  Scroll reveal animation (IntersectionObserver)                    */
+/* ------------------------------------------------------------------ */
+function initReveals() {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -80px 0px' }
+  );
+
+  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+}
+
+/* ------------------------------------------------------------------ */
 /*  Three.js 3D scene                                                 */
 /* ------------------------------------------------------------------ */
 let experience;
-let projectNodes;
 
 function init3D() {
   if (!canvasContainer) return;
 
   experience = new Experience({ container: canvasContainer });
 
-  const starfield = new Starfield({ count: 2200, radius: 90 });
-  const planet = new Planet({ radius: 1.5 });
+  const starfield = new Starfield({ count: 3500, radius: 140 });
+  const planet = new Planet({ radius: 2.2 });
 
-  projectNodes = new ProjectNodes({
+  const projectOrbit = new ProjectOrbit({
     camera: experience.camera,
     renderer: experience.renderer,
     container: canvasContainer,
+    projects: getFeaturedProjects(),
     onProjectClick: (project) => openProject(project),
   });
 
   experience.add(starfield);
   experience.add(planet);
-  experience.add(projectNodes);
+  experience.add(projectOrbit);
 }
 
 /* ------------------------------------------------------------------ */
 /*  Boot                                                              */
 /* ------------------------------------------------------------------ */
 renderProjects();
+initReveals();
 init3D();
 
-/* Graceful cleanup on page unload */
 window.addEventListener('beforeunload', () => {
   if (experience) experience.dispose();
 });
